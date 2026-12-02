@@ -70,7 +70,7 @@ function ShopProductView({ category, garment, design }) {
   );
 
   const title = product
-    ? (product.garment === "ornament" ? product.name : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`)
+    ? (["ornament", "calendar"].includes(product.garment) ? product.name : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`)
     : "Product";
 
   return (
@@ -115,7 +115,7 @@ function ShopProductView({ category, garment, design }) {
         <article className="shop-product-detail">
           <ProductGallery
             product={product}
-            title={`${humanizeToken(product.design)} ${humanizeToken(product.garment)}`}
+            title={title}
             className="shop-product-detail__gallery"
           />
 

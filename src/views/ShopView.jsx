@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import ProductImage from "../components/shop/ProductImage.jsx";
+import ProductGallery from "../components/shop/ProductGallery.jsx";
 import ProductQuickPreviewModal from "../components/shop/ProductQuickPreviewModal.jsx";
 import { useCart } from "../context/CartContext.jsx";
 import { handleAppLinkClick } from "../lib/navigation.js";
@@ -204,10 +205,14 @@ function ShopProductRail({ products, onQuickPreview }) {
 
         return (
           <article key={key} className="shop-product-card">
-            <ProductImage
-              candidates={getImageCandidates(product)}
-              alt={`${humanizeToken(product.design)} ${humanizeToken(product.garment)}`}
-            />
+            {product.garment === "calendar" ? (
+              <ProductGallery product={product} title={product.name} autoPlay showControls={false} />
+            ) : (
+              <ProductImage
+                candidates={getImageCandidates(product)}
+                alt={`${humanizeToken(product.design)} ${humanizeToken(product.garment)}`}
+              />
+            )}
 
             <div className="shop-product-card__body">
               <h5>{humanizeToken(product.design)}</h5>

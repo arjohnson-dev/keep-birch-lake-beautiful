@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { BiExpandAlt } from "react-icons/bi";
-import { getImageCandidates, getSecondaryImageCandidates } from "../../lib/shopProducts.js";
+import { getGalleryImageCandidates } from "../../lib/shopProducts.js";
 import ExpandableGalleryLightbox from "../ExpandableGalleryLightbox.jsx";
 
 function imageExists(src) {
@@ -20,16 +20,13 @@ async function resolveCandidate(candidates) {
   return checks.find((item) => item.exists)?.src ?? null;
 }
 
-function ProductGallery({ product, title, className = "" }) {
+function ProductGallery({ product, title, className = "", autoPlay = false, showControls = true }) {
   const [slides, setSlides] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const candidateSets = useMemo(
-    () =>
-      product.category === "print"
-        ? [getImageCandidates(product)]
-        : [getImageCandidates(product), getSecondaryImageCandidates(product)],
+    () => getGalleryImageCandidates(product),
     [product],
   );
 
@@ -62,6 +59,15 @@ function ProductGallery({ product, title, className = "" }) {
   const hasSlides = slides.length > 0;
   const hasMultiple = slides.length > 1;
 
+  useEffect(() => {
+    if (!autoPlay || slides.length < 2 || isExpanded) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, 4500);
+    return () => window.clearInterval(intervalId);
+  }, [autoPlay, slides.length, isExpanded]);
+
   const goPrevious = () => {
     if (!hasMultiple) {
       return;
@@ -81,19 +87,33 @@ function ProductGallery({ product, title, className = "" }) {
   const renderGallery = () => (
     <div className={`shop-gallery ${className}`.trim()}>
       {hasSlides ? (
+        autoPlay ? (
+          <div className="shop-gallery__fade">
+            {slides.map((slide, index) => (
+              <img
+                key={slide.src}
+                className={`shop-gallery__image shop-gallery__fade-image${index === activeIndex ? " is-active" : ""}`}
+                src={slide.src}
+                alt={slide.alt}
+                aria-hidden={index !== activeIndex}
+              />
+            ))}
+          </div>
+        ) : (
         <img
           className="shop-gallery__image"
           src={slides[activeIndex].src}
           alt={slides[activeIndex].alt}
           loading="lazy"
         />
+        )
       ) : (
         <div className="shop-gallery__image shop-product-card__image--placeholder" role="img" aria-label={title}>
           Image coming soon
         </div>
       )}
 
-      {hasMultiple ? (
+      {showControls && hasMultiple ? (
         <>
           <button type="button" className="shop-gallery__nav shop-gallery__nav--prev" onClick={goPrevious} aria-label="Previous image">
             <span aria-hidden="true">‹</span>
@@ -107,14 +127,14 @@ function ProductGallery({ product, title, className = "" }) {
         </>
       ) : null}
 
-      <button
+      {showControls ? <button
         type="button"
         className="shop-gallery__expand"
         onClick={() => setIsExpanded(true)}
         aria-label="Expand gallery"
       >
         <BiExpandAlt aria-hidden="true" />
-      </button>
+      </button> : null}
     </div>
   );
 

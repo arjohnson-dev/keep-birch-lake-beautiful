@@ -89,6 +89,10 @@ function formatSizeLabel(size) {
 }
 
 function parseLookupKey(lookupKey) {
+  if (lookupKey === "calendar") {
+    return { category: "home_goods", size: null };
+  }
+
   if (!lookupKey || typeof lookupKey !== "string") {
     return null;
   }

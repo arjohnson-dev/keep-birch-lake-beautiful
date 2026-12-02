@@ -38,6 +38,10 @@ function chunk(items, size) {
 }
 
 function parseLookupKey(lookupKey) {
+  if (lookupKey === "calendar") {
+    return { category: "home_goods", garment: "calendar", design: "calendar", size: null };
+  }
+
   if (lookupKey === "ornament") {
     return { category: "home_goods", garment: "ornament", design: "ornament", size: null };
   }

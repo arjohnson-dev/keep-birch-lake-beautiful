@@ -63,6 +63,16 @@ function getInlineShippingRate(
 
 export function getShippingOptions(items = []) {
   const physicalItems = items.filter((item) => item.lookupKey !== "donation");
+  const calendarOnly = physicalItems.length > 0 &&
+    physicalItems.every((item) => item.lookupKey === "calendar");
+  if (calendarOnly) {
+    const currency = getShippingCurrency();
+    return [
+      getInlineShippingRate("Ship order", 800, currency, "manual_shipping"),
+      getInlineShippingRate("Local pickup (Birch Lake area)", 0, currency, "local_dropoff"),
+    ];
+  }
+
   const ornamentOnly = physicalItems.length > 0 &&
     physicalItems.every((item) => item.lookupKey === "ornament");
   const currency = getShippingCurrency();
@@ -181,7 +191,7 @@ export default async function handler(req, res) {
         : {
             shipping_address: {
               message:
-                "IMPORTANT: Local drop-off is only available near Birch Lake (Porter Township, MI).",
+                "IMPORTANT: Local fulfillment is only available near Birch Lake (Porter Township, MI).",
             },
           },
     });

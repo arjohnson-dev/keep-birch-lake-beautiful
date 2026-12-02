@@ -45,6 +45,9 @@ function getImageCandidatesForStem(stem) {
 }
 
 function getImageCandidates({ garment, design, category }) {
+  if (garment === "calendar") {
+    return [...getImageCandidatesForStem("calendar_cover"), ...getImageCandidatesForStem("calendar")];
+  }
   if (garment === "ornament") return getImageCandidatesForStem("ornament");
 
   if (category === "print") {
@@ -58,6 +61,25 @@ function getImageCandidates({ garment, design, category }) {
 
 function getDesignImageCandidates({ design }) {
   return getImageCandidatesForStem(design);
+}
+
+function getGalleryImageCandidates(product) {
+  if (product.garment === "calendar") {
+    const months = [
+      ["jan", "january"], ["feb", "february"], ["mar", "march"],
+      ["apr", "april"], ["may"], ["jun", "june"],
+      ["jul", "july"], ["aug", "august"], ["sep", "sept", "september"],
+      ["oct", "october"], ["nov", "november"], ["dec", "december"],
+    ];
+    return [
+      getImageCandidates(product),
+      ...months.map((names) => names.flatMap((name) => getImageCandidatesForStem(`calendar_${name}`))),
+    ];
+  }
+
+  return product.category === "print"
+    ? [getImageCandidates(product)]
+    : [getImageCandidates(product), getSecondaryImageCandidates(product)];
 }
 
 function compareCategories(left, right) {
@@ -208,6 +230,7 @@ export {
   buildProducts,
   formatMoney,
   getDesignImageCandidates,
+  getGalleryImageCandidates,
   getImageCandidates,
   getSecondaryImageCandidates,
   getPriceLabel,

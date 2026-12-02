@@ -27,7 +27,7 @@ function ProductQuickPreviewModal({ product, onClose, onAdded }) {
     return null;
   }
 
-  const title = product.garment === "ornament"
+  const title = ["ornament", "calendar"].includes(product.garment)
     ? product.name
     : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`;
   const priceLabel = getPriceLabel(product);
