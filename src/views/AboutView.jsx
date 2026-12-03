@@ -217,6 +217,50 @@ function AboutView() {
             </div>
           </div>
         </article>
+        <article id="buzz" className="profile-card">
+          <div className="profile-card__header">
+            <p className="eyebrow">Meet the Artist</p>
+            <h3>Buzz Rasmussen</h3>
+          </div>
+
+          <div className="profile-card__media">
+            <figure className="buzz-portrait">
+              <img
+                src="/buzz/buzz-rasmussen.jpg"
+                alt="Portrait of Buzz Rasmussen"
+                width="1206"
+                height="1926"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div className="profile-card__content">
+            <div className="profile-card__body">
+              <p>
+                Behind the beautiful photography featured in Life at the Lake is
+                Buzz Rasmussen, whose appreciation for nature and lake life shines
+                through every photograph he captures.
+              </p>
+              <p>
+                From peaceful mornings and breathtaking sunsets to local wildlife
+                and the changing seasons, Buzz has a special eye for capturing the
+                quiet beauty that makes Birch Lake such a treasured place.
+              </p>
+              <p>
+                Life at the Lake is more than just a calendar. It is a meaningful
+                father-daughter collaboration brought to life through Rasmussen
+                Creative Co., LLC, celebrating a shared love of nature, family,
+                and the memories made at the lake.
+              </p>
+              <p>
+                Through his photography, Buzz invites others to slow down,
+                appreciate the little things, and experience the beauty of a place
+                so many of us are fortunate to call home.
+              </p>
+            </div>
+          </div>
+        </article>
       </div>
 
       {galleryOpen && (
