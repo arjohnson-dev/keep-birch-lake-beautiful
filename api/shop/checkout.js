@@ -68,7 +68,7 @@ export function getShippingOptions(items = []) {
   if (calendarOnly) {
     const currency = getShippingCurrency();
     return [
-      getInlineShippingRate("Ship order", 800, currency, "manual_shipping"),
+      getInlineShippingRate("Ship order", 1499, currency, "manual_shipping"),
       getInlineShippingRate("Local pickup (Birch Lake area)", 0, currency, "local_dropoff"),
     ];
   }
