@@ -210,12 +210,12 @@ function ShopProductRail({ products, onQuickPreview }) {
             ) : (
               <ProductImage
                 candidates={getImageCandidates(product)}
-                alt={`${humanizeToken(product.design)} ${humanizeToken(product.garment)}`}
+                alt={product.garment === "sticker" ? product.name : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`}
               />
             )}
 
             <div className="shop-product-card__body">
-              <h5>{humanizeToken(product.design)}</h5>
+              <h5>{product.garment === "sticker" ? product.name : humanizeToken(product.design)}</h5>
               <p className="shop-product-card__price">
                 {getPriceLabel(product)}
               </p>

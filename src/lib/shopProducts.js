@@ -48,6 +48,7 @@ function getImageCandidates({ garment, design, category }) {
   if (garment === "calendar") {
     return [...getImageCandidatesForStem("calendar_cover"), ...getImageCandidatesForStem("calendar")];
   }
+  if (garment === "sticker") return getImageCandidatesForStem(`sticker_${design}`);
   if (garment === "ornament") return getImageCandidatesForStem("ornament");
 
   if (category === "print") {
@@ -77,7 +78,7 @@ function getGalleryImageCandidates(product) {
     ];
   }
 
-  return product.category === "print"
+  return product.category === "print" || product.garment === "sticker"
     ? [getImageCandidates(product)]
     : [getImageCandidates(product), getSecondaryImageCandidates(product)];
 }

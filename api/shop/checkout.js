@@ -63,8 +63,10 @@ function getInlineShippingRate(
 
 export function getShippingOptions(items = []) {
   const physicalItems = items.filter((item) => item.lookupKey !== "donation");
-  const calendarOnly = physicalItems.length > 0 &&
-    physicalItems.every((item) => item.lookupKey === "calendar");
+  const paidShippingItems = physicalItems.filter((item) => !item.lookupKey.startsWith("sticker_"));
+  const stickersOnly = physicalItems.length > 0 && paidShippingItems.length === 0;
+  const calendarOnly = paidShippingItems.length > 0 &&
+    paidShippingItems.every((item) => item.lookupKey === "calendar");
   if (calendarOnly) {
     const currency = getShippingCurrency();
     return [
@@ -73,8 +75,8 @@ export function getShippingOptions(items = []) {
     ];
   }
 
-  const ornamentOnly = physicalItems.length > 0 &&
-    physicalItems.every((item) => item.lookupKey === "ornament");
+  const ornamentOnly = paidShippingItems.length > 0 &&
+    paidShippingItems.every((item) => item.lookupKey === "ornament");
   const currency = getShippingCurrency();
   const manualShippingLabel =
     process.env.STRIPE_SHIPPING_LABEL?.trim() || "Ship order";
@@ -84,7 +86,9 @@ export function getShippingOptions(items = []) {
     "Local drop-off (Birch Lake area only)";
   const localDropoffRateId = process.env.STRIPE_LOCAL_DROPOFF_RATE_ID?.trim();
 
-  const manualShippingOption = ornamentOnly
+  const manualShippingOption = stickersOnly
+    ? getInlineShippingRate("Free shipping", 0, currency, "manual_shipping")
+    : ornamentOnly
     ? getInlineShippingRate(manualShippingLabel, 1000, currency, "manual_shipping")
     : manualShippingRateId
     ? { shipping_rate: manualShippingRateId }

@@ -34,6 +34,8 @@ Behavior:
 
 Merchandise checkouts show two shipping options in Stripe Checkout:
 
+Sticker-only orders (including the three-sticker collection and optional donations) have free shipping. Stickers do not change the shipping rate for other merchandise in a mixed cart: calendars retain $14.99 shipping, ornaments retain $10 shipping, and other merchandise uses the configured standard rate.
+
 - paid shipping (default label `Ship order`, default amount `$20.00`)
 - free local drop-off (default label `Local drop-off (Birch Lake area only)`)
 

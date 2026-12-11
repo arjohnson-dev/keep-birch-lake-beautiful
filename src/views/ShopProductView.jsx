@@ -70,7 +70,7 @@ function ShopProductView({ category, garment, design }) {
   );
 
   const title = product
-    ? (["ornament", "calendar"].includes(product.garment) ? product.name : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`)
+    ? (["ornament", "calendar", "sticker"].includes(product.garment) ? product.name : `${humanizeToken(product.design)} ${humanizeToken(product.garment)}`)
     : "Product";
 
   return (

@@ -97,6 +97,12 @@ function parseLookupKey(lookupKey) {
     return null;
   }
 
+  if (lookupKey.startsWith("sticker_")) {
+    const design = lookupKey.slice("sticker_".length);
+    if (!design) return null;
+    return { category: "home_goods", garment: "sticker", design, size: null };
+  }
+
   if (lookupKey === "ornament") {
     return { category: "home_goods", garment: "ornament", design: "ornament", size: null };
   }
